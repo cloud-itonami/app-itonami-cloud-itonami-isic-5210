@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-5210
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.terminalstorageisic5210.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-5210")
+  (:iri-base "https://itonami.cloud/ns/terminal-storage-isic-5210#")
+
+  (class :terminal-storage-isic-5210/TankIntakeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:terminal-storage-isic-5210/DomainGovernedArtifact])
+    (:primary-key :terminal-storage-isic-5210/entityId)
+    (:required [:terminal-storage-isic-5210/entityId :terminal-storage-isic-5210/tankId :terminal-storage-isic-5210/productType :terminal-storage-isic-5210/volumeLiters :terminal-storage-isic-5210/sourceVesselId :terminal-storage-isic-5210/intakeTimestamp :terminal-storage-isic-5210/isApproved])
+    (:invariant "No intake may exceed the maximum authorized tank capacity minus safety margin.")
+    (:meaning "Supervises tank intake operations and enforces volume limits per jurisdiction"))
+
+  (class :terminal-storage-isic-5210/RegulatoryAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:terminal-storage-isic-5210/DomainGovernedArtifact])
+    (:primary-key :terminal-storage-isic-5210/entityId)
+    (:required [:terminal-storage-isic-5210/entityId :terminal-storage-isic-5210/jurisdictionCode :terminal-storage-isic-5210/overfillRiskScore :terminal-storage-isic-5210/integrityStatus :terminal-storage-isic-5210/bondingGroundingStatus :terminal-storage-isic-5210/assessmentTimestamp :terminal-storage-isic-5210/isCompliant])
+    (:invariant "An assessment is non-compliant if any single regulatory check fails.")
+    (:meaning "Computes overfill risk, API-653 integrity, and bonding/grounding compliance scores"))
+
+  (class :terminal-storage-isic-5210/StorageCommit
+    (:extends [:kotoba/Resource])
+    (:implements [:terminal-storage-isic-5210/DomainGovernedArtifact])
+    (:primary-key :terminal-storage-isic-5210/entityId)
+    (:required [:terminal-storage-isic-5210/entityId :terminal-storage-isic-5210/tankId :terminal-storage-isic-5210/committedVolumeLiters :terminal-storage-isic-5210/commitmentStart :terminal-storage-isic-5210/commitmentEnd :terminal-storage-isic-5210/operatorId :terminal-storage-isic-5210/isActive])
+    (:invariant "Commitments are immutable once created; modifications require a new commitment record.")
+    (:meaning "Maintains an append-only audit ledger of all storage commitments"))
+
+  (class :terminal-storage-isic-5210/CustodyTransfer
+    (:extends [:kotoba/Resource])
+    (:implements [:terminal-storage-isic-5210/DomainGovernedArtifact])
+    (:primary-key :terminal-storage-isic-5210/entityId)
+    (:required [:terminal-storage-isic-5210/entityId :terminal-storage-isic-5210/tankId :terminal-storage-isic-5210/transferVolumeLiters :terminal-storage-isic-5210/receivingPartyId :terminal-storage-isic-5210/transferTimestamp :terminal-storage-isic-5210/measurementVerified :terminal-storage-isic-5210/productType])
+    (:invariant "Transfer volume must fall within the tolerance band of the last verified gauging measurement.")
+    (:meaning "Validates custody transfer volumes against tank gauging measurements"))
+
+  (class :terminal-storage-isic-5210/TerminalOperator
+    (:extends [:kotoba/Resource])
+    (:implements [:terminal-storage-isic-5210/DomainGovernedArtifact])
+    (:primary-key :terminal-storage-isic-5210/entityId)
+    (:required [:terminal-storage-isic-5210/entityId :terminal-storage-isic-5210/operatorName :terminal-storage-isic-5210/licenseNumber :terminal-storage-isic-5210/facilityId :terminal-storage-isic-5210/registrationTimestamp :terminal-storage-isic-5210/isActive])
+    (:invariant "An operator cannot be active without a valid, unexpired license number.")
+    (:meaning "Manages terminal operator identity, licensing, and facility bindings"))
+
+  (class :terminal-storage-isic-5210/TankGaugingMeasurement
+    (:extends [:kotoba/Resource])
+    (:implements [:terminal-storage-isic-5210/DomainGovernedArtifact])
+    (:primary-key :terminal-storage-isic-5210/entityId)
+    (:required [:terminal-storage-isic-5210/entityId :terminal-storage-isic-5210/tankId :terminal-storage-isic-5210/measuredLevelMm :terminal-storage-isic-5210/measuredVolumeLiters :terminal-storage-isic-5210/measurementTimestamp :terminal-storage-isic-5210/gaugeType :terminal-storage-isic-5210/isCalibrated])
+    (:invariant "Measurements from gauges past calibration expiry are flagged as unverified.")
+    (:meaning "Tracks calibration status and intervals for all tank gauging instruments"))
+
+  (relation :terminal-storage-isic-5210/tankIntakeForTank
+    (:from :terminal-storage-isic-5210/TankIntakeRecord)
+    (:to :terminal-storage-isic-5210/TankGaugingMeasurement)
+    (:foreign-key :terminal-storage-isic-5210/entityId))
+
+  (relation :terminal-storage-isic-5210/regulatoryAssessmentForTank
+    (:from :terminal-storage-isic-5210/RegulatoryAssessment)
+    (:to :terminal-storage-isic-5210/TankGaugingMeasurement)
+    (:foreign-key :terminal-storage-isic-5210/entityId))
+
+  (relation :terminal-storage-isic-5210/storageCommitForOperator
+    (:from :terminal-storage-isic-5210/StorageCommit)
+    (:to :terminal-storage-isic-5210/TerminalOperator)
+    (:foreign-key :terminal-storage-isic-5210/entityId))
+
+  (relation :terminal-storage-isic-5210/custodyTransferFromCommit
+    (:from :terminal-storage-isic-5210/CustodyTransfer)
+    (:to :terminal-storage-isic-5210/StorageCommit)
+    (:foreign-key :terminal-storage-isic-5210/entityId))
+
+  (relation :terminal-storage-isic-5210/operatorOperatesFacility
+    (:from :terminal-storage-isic-5210/TerminalOperator)
+    (:to :terminal-storage-isic-5210/TankIntakeRecord)
+    (:foreign-key :terminal-storage-isic-5210/entityId))
+
+  (action :terminal-storage-isic-5210/approve-tank-intake
+    (:target :terminal-storage-isic-5210/TankIntakeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a tank intake record after verifying volume and product type against regulatory thresholds."))
+
+  (action :terminal-storage-isic-5210/run-regulatory-assessment
+    (:target :terminal-storage-isic-5210/RegulatoryAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute a per-jurisdiction regulatory assessment covering overfill risk, API-653 integrity, and bonding/grounding compliance."))
+
+  (action :terminal-storage-isic-5210/create-storage-commit
+    (:target :terminal-storage-isic-5210/StorageCommit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a formal storage commitment for a tank, locking capacity and initiating regulatory monitoring."))
+
+  (action :terminal-storage-isic-5210/execute-custody-transfer
+    (:target :terminal-storage-isic-5210/CustodyTransfer)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record and validate a custody transfer event with volume reconciliation and measurement verification."))
+
+  (action :terminal-storage-isic-5210/register-terminal-operator
+    (:target :terminal-storage-isic-5210/TerminalOperator)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new terminal operator entity with license verification and facility assignment."))
+
+  (action :terminal-storage-isic-5210/record-tank-gauging
+    (:target :terminal-storage-isic-5210/TankGaugingMeasurement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a tank gauging measurement for inventory reconciliation and overfill prevention monitoring."))
+
+)

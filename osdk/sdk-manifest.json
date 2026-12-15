@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-521-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic5210",
+  "ontologySha256": "fe0354087c524dea8ab8a69d3da0fc9483a347913a8f198fd309c3d0a10bd83b",
+  "ontologyMetadataSha256": "abc42e1013323f370163e5c8eeefa48d50b5c4182bd2473ba7d72541d87ffa17",
+  "sdkTreeSha256": "09d93816ca368a872df53ede152884ed84fa4b9739ff40a2286d3737dc18d98a",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6000d280c33bed8feb158d7df384f378de8a23317e463f591071ca9d674f8af8"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "0055877e603d78425494d3a5ee8770ff2ec24cf954f6d626d17cd7f3680103dd"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "4ed7ba707fc4062d79c451aed8b0b5a867120e0ebe29c9184aaaa1478f6aa979"
+    },
+    {
+      "path": "sdk/ontology/actions/approveTankIntake.ts",
+      "sha256": "12f7f9068c082ce33b8f41b2b101bc6019ead2f0a671c30ba2c6808aef0ba9b5"
+    },
+    {
+      "path": "sdk/ontology/actions/createStorageCommit.ts",
+      "sha256": "b4f651cf491d1617065bad958def5e78cc5d1eaee02afd88569af8edd6095312"
+    },
+    {
+      "path": "sdk/ontology/actions/executeCustodyTransfer.ts",
+      "sha256": "b0366a26325919d5bb16be5dada383d001b981dda656b9ea1617d8a6b24e11f3"
+    },
+    {
+      "path": "sdk/ontology/actions/recordTankGauging.ts",
+      "sha256": "df605b8b7de2e4d4e01dd71c3a15805ef919f3480c0c49cd4ab8859821b1c550"
+    },
+    {
+      "path": "sdk/ontology/actions/registerTerminalOperator.ts",
+      "sha256": "2058c20312ee12e255b976b9e0f95a354fc291ddae82f20c059578100322ad1a"
+    },
+    {
+      "path": "sdk/ontology/actions/runRegulatoryAssessment.ts",
+      "sha256": "18872ce8e74da4f4b518ea73b9241490fb4b55b320ccf01becd07b7919287b54"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "bf7af1b942eeadf6712b8683cdb258bd60bf0d24b5e0320b1cc25e148470f6eb"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a9bb24f552fb9c7ac79d1173bec56faffbcc74d7bb204d76a04f2a48071cf245"
+    },
+    {
+      "path": "sdk/ontology/objects/CustodyTransfer.ts",
+      "sha256": "ceed3e2b36d6ea2654ccc9aa633c2e4650dba3a962b4cdf25147821b19af16c9"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryAssessment.ts",
+      "sha256": "e38ccacc60ab238a5afa06b03abf5b9ed0920e57f3f7a4ff9f4a31bd7ea9ffec"
+    },
+    {
+      "path": "sdk/ontology/objects/StorageCommit.ts",
+      "sha256": "aadfb9ce4c2f7eae4a1500afa104b3a68225a8100d0f5c19a450b11ea04c8d48"
+    },
+    {
+      "path": "sdk/ontology/objects/TankGaugingMeasurement.ts",
+      "sha256": "c98058ad9f221d900a1cbddf9a81ecc05cb3d3903a85c3f98857b03b725bbd5d"
+    },
+    {
+      "path": "sdk/ontology/objects/TankIntakeRecord.ts",
+      "sha256": "ee4c6624fb36e61621f8358be0ec4035d78e6291cee162925bb7d18069434305"
+    },
+    {
+      "path": "sdk/ontology/objects/TerminalOperator.ts",
+      "sha256": "26097a3d61e078a79f41ce9a5b7ae04f80aa6c338f155f2fa0c7c03394b306a1"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

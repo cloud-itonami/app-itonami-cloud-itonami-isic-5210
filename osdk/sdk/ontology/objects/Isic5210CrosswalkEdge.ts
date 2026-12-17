@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TerminalOperator } from './TerminalOperator.js';
-import type { CustodyTransfer } from './CustodyTransfer.js';
+import type { Isic5210ConceptNode } from './Isic5210ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StorageCommit {
+export namespace Isic5210CrosswalkEdge {
   export type PropertyKeys =
-    | 'commitmentEnd'
-    | 'commitmentStart'
-    | 'committedVolumeLiters'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'operatorId'
-    | 'tankId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly commitment: $SingleLinkAccessor<CustodyTransfer>;
-    readonly commitments: TerminalOperator.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic5210ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommitmentEnd'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commitmentEnd: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CommitmentStart'
+     *   display name: 'ConceptNodeId'
      */
-    readonly commitmentStart: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CommittedVolumeLiters'
-     */
-    readonly committedVolumeLiters: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,15 +58,15 @@ export namespace StorageCommit {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -89,21 +82,33 @@ export namespace StorageCommit {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TankId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly tankId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace StorageCommit {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StorageCommit, StorageCommit.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5210CrosswalkEdge, Isic5210CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StorageCommit.Props = keyof StorageCommit.Props,
-  > = $Osdk.Instance<StorageCommit, OPTIONS, K>;
+    K extends keyof Isic5210CrosswalkEdge.Props = keyof Isic5210CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic5210CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StorageCommit.Props = keyof StorageCommit.Props,
+    K extends keyof Isic5210CrosswalkEdge.Props = keyof Isic5210CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StorageCommit extends $ObjectTypeDefinition {
+export interface Isic5210CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StorageCommit';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic5210CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StorageCommit.ObjectSet;
-    props: StorageCommit.Props;
-    linksType: StorageCommit.Links;
-    strictProps: StorageCommit.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'StorageCommit';
-    description: 'A formal commitment to hold product in a specific tank for a defined period under regulatory oversight.';
-    displayName: 'Storage Commitment';
+    objectSet: Isic5210CrosswalkEdge.ObjectSet;
+    props: Isic5210CrosswalkEdge.Props;
+    linksType: Isic5210CrosswalkEdge.Links;
+    strictProps: Isic5210CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic5210CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-5210 concepts to external registries.';
+    displayName: 'ISIC-5210 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +160,30 @@ export interface StorageCommit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      commitment: $ObjectMetadata.Link<CustodyTransfer, false>;
-      commitments: $ObjectMetadata.Link<TerminalOperator, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic5210ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommitmentEnd'
+       *   display name: 'CanonicalTargetId'
        */
-      commitmentEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CommitmentStart'
+       *   display name: 'ConceptNodeId'
        */
-      commitmentStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CommittedVolumeLiters'
-       */
-      committedVolumeLiters: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,15 +193,15 @@ export interface StorageCommit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +217,33 @@ export interface StorageCommit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'OntologyVerificationState'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TankId'
+       *   display name: 'RepositoryAnchorId'
        */
-      tankId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface StorageCommit extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.StorageCommit';
+    rid: 'ri.Isic5210CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StorageCommit = {
+export const Isic5210CrosswalkEdge = {
   type: 'object',
-  apiName: 'StorageCommit',
+  apiName: 'Isic5210CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StorageCommit',
+    rid: 'ri.Isic5210CrosswalkEdge',
   },
-} satisfies StorageCommit & { internalDoNotUseMetadata: { rid: string } } as StorageCommit;
+} satisfies Isic5210CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic5210CrosswalkEdge;
